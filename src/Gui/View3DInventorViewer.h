@@ -516,6 +516,8 @@ public:
 
     virtual PyObject* getPyObject();
 
+    bool processSoEventFromOutside(const SoEvent* ev);
+
 protected:
     static GLenum getInternalTextureFormat();
     void renderScene();

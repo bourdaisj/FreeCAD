@@ -187,6 +187,13 @@ void View3DInventorViewerPy::init_type()
         "getNavigationStyle() -> NavigationStyle\n"
         "Returns the current viewer navigation style class.\n"
     );
+
+    add_varargs_method(
+        "processSoEventFromOutside",
+        &View3DInventorViewerPy::processSoEventFromOutside,
+        "processSoEventFromOutside(event) -> bool\n"
+        "Process an event from trame.\n"
+    );
 }
 
 View3DInventorViewerPy::View3DInventorViewerPy(View3DInventorViewer* vi)
@@ -754,4 +761,19 @@ Py::Object View3DInventorViewerPy::getNavigationStyle(const Py::Tuple& args)
         return Py::asObject(navigationStyle->getPyObject());
     }
     return Py::None();
+}
+
+Py::Object View3DInventorViewerPy::processSoEventFromOutside(const Py::Tuple& args)
+{
+    unsigned long long swig_proxy_address;
+
+    if (!PyArg_ParseTuple(args.ptr(), "K", &swig_proxy_address)) {
+        throw Py::Exception();
+    }
+
+    const SoEvent* so_event = reinterpret_cast<const SoEvent*>(swig_proxy_address);
+
+    bool res = _viewer->processSoEventFromOutside(so_event);
+
+    return Py::Boolean(res);
 }

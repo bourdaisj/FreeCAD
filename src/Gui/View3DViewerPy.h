@@ -83,6 +83,8 @@ public:
 
     Py::Object getNavigationStyle(const Py::Tuple&);
 
+    Py::Object processSoEventFromOutside(const Py::Tuple& args);
+
 private:
     using method_varargs_handler = PyObject* (*)(PyObject * _self, PyObject* _args);
     static method_varargs_handler pycxx_handler;

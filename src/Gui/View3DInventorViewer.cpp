@@ -2786,6 +2786,11 @@ void View3DInventorViewer::selectAll()
     }
 }
 
+bool View3DInventorViewer::processSoEventFromOutside(const SoEvent* ev)
+{
+    return this->processSoEvent(ev);
+}
+
 bool View3DInventorViewer::processSoEvent(const SoEvent* ev)
 {
     ZoneScoped;
